@@ -27,7 +27,7 @@ $('#theme').addEventListener('click', toggleTheme);
 
 // ---------- Live clock (Pakistan time) ----------
 const clock = $('#clock');
-const tick = () => { clock.textContent = 'Rawalpindi ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }); };
+const tick = () => { clock.textContent = 'Islamabad ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }); };
 tick(); setInterval(tick, 10_000);
 
 // ---------- Nav: solid bar on scroll, active section, mobile menu ----------
@@ -101,8 +101,8 @@ const actions = [
   ['Open GitHub', 'link', () => open('https://github.com/MNajamulHassan', '_blank', 'noopener')],
   ['Open LinkedIn', 'link', () => $('#linkedin').click()],
   ['Maze Brawl source', 'project', () => open('https://github.com/MNajamulHassan/brawl-online', '_blank', 'noopener')],
-  ['Nexus source', 'project', () => open('https://github.com/MNajamulHassan/nexus', '_blank', 'noopener')],
-  ['LyricWall source', 'project', () => open('https://github.com/MNajamulHassan/lyricwall', '_blank', 'noopener')],
+  ['Manhunt source', 'project', () => open('https://github.com/MNajamulHassan/nexus', '_blank', 'noopener')],
+  ['lyricwall source', 'project', () => open('https://github.com/MNajamulHassan/lyricwall', '_blank', 'noopener')],
 ];
 let shown = actions, sel = 0;
 function drawCmd() {
