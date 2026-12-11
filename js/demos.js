@@ -71,33 +71,6 @@
   }
 
   const demos = {
-    // Hero strip: agents pathfinding through a maze, with trails
-    field: () => {
-      let g, s, ox, oy, agents;
-      return {
-        setup(w, h) {
-          s = w < 600 ? 16 : 22;
-          const cols = Math.floor((w / s - 1) / 2), rows = Math.floor((h / s - 1) / 2);
-          g = makeMaze(cols, rows, 0.18);
-          ox = (w - g[0].length * s) / 2; oy = (h - g.length * s) / 2;
-          agents = Array.from({ length: 6 }, (_, i) => agent(g, i === 0 ? 'accent' : 'ink'));
-        },
-        frame(ctx, w, h, dt) {
-          ctx.clearRect(0, 0, w, h);
-          drawWalls(ctx, g, s, ox, oy, C.line);
-          for (const a of agents) {
-            a.step(dt, 5);
-            a.trail.push([a.x, a.y]); if (a.trail.length > 40) a.trail.shift();
-            ctx.strokeStyle = C[a.color]; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-            ctx.globalAlpha = 0.35; ctx.beginPath();
-            a.trail.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](ox + (x + .5) * s, oy + (y + .5) * s)); ctx.stroke();
-            ctx.globalAlpha = 1; ctx.fillStyle = C[a.color];
-            ctx.beginPath(); ctx.arc(ox + (a.x + .5) * s, oy + (a.y + .5) * s, s * .28, 0, 7); ctx.fill();
-          }
-        },
-      };
-    },
-
     // Maze Brawl: two teams, line-of-sight shooting, respawns
     brawl: () => {
       let g, s, ox, oy, bots, shots, sparks, score;

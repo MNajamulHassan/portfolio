@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Najam-ul-Hassan — Selected work (dark)</title>
+  <meta name="description" content="Portfolio of Najam-ul-Hassan, software engineering student: games, client websites and systems projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%230b0b0c'/><circle cx='16' cy='16' r='5' fill='%23d4ff3a'/></svg>">
+  <style>
+    :root { --bg:#0b0b0c; --ink:#efeee9; --dim:#8a8a86; --line:#232325; --acc:#d4ff3a; --pad:clamp(1.2rem,3.5vw,3rem); --ease:cubic-bezier(.2,.7,.1,1); }
+    * { box-sizing:border-box; margin:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--ink); font:400 1rem/1.55 "Inter Tight",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    img { display:block; max-width:100%; }
+    .mono { font:500 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; }
+    .wide { font-family:"Archivo",sans-serif; font-stretch:125%; font-weight:800; letter-spacing:-.02em; text-transform:uppercase; }
+    :focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+
+    header.bar { position:fixed; inset:0 0 auto; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:1.1rem var(--pad); background:linear-gradient(#0b0b0cee,#0b0b0c00); }
+    .brand { font:800 .95rem "Archivo",sans-serif; font-stretch:125%; text-decoration:none; letter-spacing:.02em; }
+    nav { display:flex; gap:2rem; }
+    nav a { text-decoration:none; color:var(--dim); transition:color .2s; }
+    nav a:hover { color:var(--ink); }
+    .talk { display:inline-flex; align-items:center; gap:.55rem; padding:.6rem 1rem; border:1px solid var(--line); border-radius:999px; text-decoration:none; transition:border-color .2s; }
+    .talk:hover { border-color:var(--acc); }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc); }
+
+    .hero { padding:7.5rem var(--pad) 2.5rem; display:grid; grid-template-columns:1fr auto; align-items:end; gap:2rem; }
+    .hero h1 { font-size:clamp(2.6rem,8.4vw,8.2rem); line-height:.88; }
+    .hero h1 .thin { font-weight:200; }
+    .hero h1 .acc { color:var(--acc); }
+    .hero aside { max-width:30ch; color:var(--dim); padding-bottom:.6rem; }
+    .hero aside b { color:var(--ink); font-weight:500; }
+    .strip { display:flex; flex-wrap:wrap; gap:.5rem 2rem; padding:1rem var(--pad); border-block:1px solid var(--line); color:var(--dim); }
+    .strip span:first-child { color:var(--acc); }
+
+    .sec { padding:4rem var(--pad) 0; }
+    .sec-head { display:flex; justify-content:space-between; align-items:end; gap:1rem; margin-bottom:2.5rem; }
+    .sec-head h2 { font-size:clamp(2rem,6vw,5rem); line-height:.9; }
+    .sec-head p { color:var(--dim); }
+
+    .proj { display:grid; grid-template-columns:1.45fr 1fr; gap:clamp(1.5rem,4vw,4rem); align-items:end; padding-bottom:5rem; }
+    .proj:nth-of-type(even) { grid-template-columns:1fr 1.45fr; }
+    .proj:nth-of-type(even) .media { order:2; }
+    .media { position:relative; overflow:hidden; border-radius:10px; background:#151517; aspect-ratio:16/10; }
+    .media img { width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .9s var(--ease); }
+    .proj:hover .media img { transform:scale(1.035); }
+    .media .phone { position:absolute; right:4%; bottom:-6%; width:20%; height:auto; aspect-ratio:9/19; border:5px solid #000; border-radius:16px; box-shadow:0 20px 50px #000a; }
+    .meta { color:var(--dim); margin-bottom:.9rem; }
+    .info h3 { font:600 clamp(1.6rem,2.6vw,2.4rem)/1.05 "Inter Tight",sans-serif; letter-spacing:-.02em; margin-bottom:.8rem; }
+    .info p { color:#bdbcb6; max-width:46ch; }
+    .chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:1.1rem 0 1.4rem; }
+    .chips span { padding:.35rem .7rem; border:1px solid var(--line); border-radius:999px; color:var(--dim); }
+    .go { display:inline-flex; gap:.5rem; text-decoration:none; border-bottom:1px solid var(--acc); padding-bottom:.15rem; }
+    .go:hover { color:var(--acc); }
+    .status { display:inline-flex; align-items:center; gap:.45rem; }
+    .status.wip .dot { background:#ffb224; box-shadow:0 0 10px #ffb224; }
+
+    .index { list-style:none; padding:0; border-top:1px solid var(--line); }
+    .index a { display:grid; grid-template-columns:3rem 1.2fr 2fr auto; gap:1.5rem; align-items:baseline; padding:1.4rem 0; border-bottom:1px solid var(--line); text-decoration:none; transition:padding .3s var(--ease), color .2s; }
+    .index a:hover { padding-left:.8rem; color:var(--acc); }
+    .index b { font:600 1.35rem "Inter Tight",sans-serif; letter-spacing:-.01em; }
+    .index small { color:var(--dim); font-size:.95rem; }
+
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:3rem; padding-bottom:2rem; }
+    .about .big { font-size:clamp(1.4rem,2.6vw,2.2rem); line-height:1.25; letter-spacing:-.015em; }
+    .about .big em { color:var(--acc); font-style:normal; }
+    .facts { display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-content:start; }
+    .facts dt { color:var(--dim); margin-bottom:.3rem; }
+
+    footer { margin-top:5rem; padding:4rem var(--pad) 2rem; border-top:1px solid var(--line); }
+    footer h2 { font-size:clamp(2.4rem,10vw,10rem); line-height:.85; }
+    footer h2 a { text-decoration:none; transition:color .2s; }
+    footer h2 a:hover { color:var(--acc); }
+    .links { display:flex; flex-wrap:wrap; gap:1rem 2.5rem; margin-top:2.5rem; }
+    .links a { text-decoration:none; color:var(--dim); }
+    .links a:hover { color:var(--ink); }
+    .fine { display:flex; justify-content:space-between; margin-top:3rem; color:var(--dim); }
+
+    .js .rv { opacity:0; transform:translateY(24px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+    .js .rv.in { opacity:1; transform:none; }
+    @media (prefers-reduced-motion:reduce) { .js .rv { opacity:1; transform:none; transition:none; } * { scroll-behavior:auto !important; } }
+
+    @media (max-width:860px) {
+      nav { display:none; }
+      .hero { grid-template-columns:1fr; padding-top:6rem; }
+      .proj, .proj:nth-of-type(even) { grid-template-columns:1fr; }
+      .proj:nth-of-type(even) .media { order:0; }
+      .index a { grid-template-columns:2.2rem 1fr; }
+      .index small, .index .mono:last-child { grid-column:2; }
+      .about, .facts { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#top">NAJAM®</a>
+    <nav class="mono" aria-label="Primary"><a href="#work">Work</a><a href="#more">Index</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="talk mono" href="mailto:M.Najamulhassan99@gmail.com"><span class="dot"></span>Let's talk</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 class="wide">Software<br><span class="thin">that ships</span><span class="acc">.</span></h1>
+      <aside><b>Najam-ul-Hassan</b>, BS Software Engineering student at Riphah International University. I build real-time games, client websites and systems tools.</aside>
+    </section>
+    <div class="strip mono"><span>● Open to internships, summer 2027</span><span>Rawalpindi, PK</span><span>Now building: Agility Cambridge Academy</span></div>
+
+    <section class="sec" id="work">
+      <div class="sec-head"><h2 class="wide">Selected work</h2><p class="mono">2025 — 2026</p></div>
+
+      <article class="proj rv">
+        <div class="media"><img src="../img/work/brawl-lobby.jpg" alt="Maze Brawl lobby screen with mode and map selection" width="1440" height="900"></div>
+        <div class="info">
+          <p class="meta mono">Game · Solo · 2026</p>
+          <h3>Maze Brawl</h3>
+          <p>Real-time top-down shooter where phones and PCs share one match. Authoritative Node.js server at 30 Hz, client-side prediction, BFS bots and a skill draft.</p>
+          <div class="chips mono"><span>Node.js</span><span>Socket.IO</span><span>Canvas</span><span>84 tests</span></div>
+          <a class="go mono" href="https://github.com/MNajamulHassan/brawl-online" target="_blank" rel="noopener">View source ↗</a>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="media"><img src="../img/work/nassau-home.jpg" alt="NYC Nassau Home website hero with a Long Island house photo" width="1440" height="900" loading="lazy"><img class="phone" src="../img/work/nassau-mobile.jpg" alt="" loading="lazy"></div>
+        <div class="info">
+          <p class="meta mono"><span class="status"><span class="dot"></span>Live · Client</span> · 2026</p>
+          <h3>NYC Nassau Home</h3>
+          <p>Website for a licensed real-estate agent serving NYC and Nassau County: listings with sale, pending and sold filters, WhatsApp and call actions, and an admin panel for listings and photos.</p>
+          <div class="chips mono"><span>PHP</span><span>MySQL</span><span>JS</span><span>Hostinger</span></div>
+          <a class="go mono" href="https://nycnassauhome.com/" target="_blank" rel="noopener">Visit live site ↗</a>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="media"><img src="../img/work/paperkit-editor.jpg" alt="Paperkit PDF editor with page thumbnails" width="1440" height="900" loading="lazy"></div>
+        <div class="info">
+          <p class="meta mono">Web tool · 2026</p>
+          <h3>Paperkit</h3>
+          <p>Free file converter and PDF editor: Word, Excel and PowerPoint to and from PDF, merge, split, compress, and a full in-browser editor.</p>
+          <div class="chips mono"><span>Express</span><span>LibreOffice</span><span>pdf-lib</span><span>Docker</span></div>
+          <a class="go mono" href="https://github.com/MNajamulHassan/paperkit" target="_blank" rel="noopener">View source ↗</a>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="media"><img src="../img/work/academy-hero.jpg" alt="Agility Cambridge Academy home page design" width="1440" height="900" loading="lazy"></div>
+        <div class="info">
+          <p class="meta mono"><span class="status wip"><span class="dot"></span>In progress · Team lead</span> · 2026</p>
+          <h3>Agility Cambridge Academy</h3>
+          <p>Leading a team build for an O Level, A Level, IGCSE and Matric academy in Faisalabad: an SEO-first public site now, then enrolment approval, an admin CMS and student and teacher portals.</p>
+          <div class="chips mono"><span>Next.js 16</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span></div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="media"><img src="../img/work/foodie-screens.jpg" alt="Foodie Express app screens: splash, home, detail and profile" width="1440" height="1051" loading="lazy"></div>
+        <div class="info">
+          <p class="meta mono">Mobile · Flutter · 2025</p>
+          <h3>Foodie Express</h3>
+          <p>Food-delivery app with restaurant browsing, item details, cart and profile, built in Flutter for the Mobile Application Development course.</p>
+          <div class="chips mono"><span>Flutter</span><span>Dart</span></div>
+          <a class="go mono" href="https://github.com/MNajamulHassan/food-delivery-app" target="_blank" rel="noopener">View source ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="sec" id="more">
+      <div class="sec-head"><h2 class="wide">Index</h2><p class="mono">Systems, tools, experiments</p></div>
+      <ul class="index">
+        <li><a href="https://github.com/MNajamulHassan/drone-nav-rwp-isb" target="_blank" rel="noopener"><span class="mono">06</span><b>Drone Nav RWP–ISB</b><small>A* and Dijkstra over real OpenStreetMap data, in C++.</small><span class="mono">↗</span></a></li>
+        <li><a href="https://github.com/MNajamulHassan/nexus" target="_blank" rel="noopener"><span class="mono">07</span><b>Nexus</b><small>Real-world GPS multiplayer game with Hide &amp; Seek and Infected modes. Team project.</small><span class="mono">↗</span></a></li>
+        <li><a href="https://github.com/MNajamulHassan/lyricwall" target="_blank" rel="noopener"><span class="mono">08</span><b>LyricWall</b><small>Live wallpaper with real-time synced lyrics, written in Rust.</small><span class="mono">↗</span></a></li>
+        <li><a href="https://github.com/MNajamulHassan/SmartPlaylist-System" target="_blank" rel="noopener"><span class="mono">09</span><b>SmartPlaylist</b><small>Music playlist manager on an AVL tree and linked lists, in C++.</small><span class="mono">↗</span></a></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="about">
+      <div class="sec-head"><h2 class="wide">About</h2></div>
+      <div class="about rv">
+        <p class="big">I learn by shipping. Most of my projects start as <em>“how hard could it be?”</em> and end as something real people use.</p>
+        <dl class="facts">
+          <div><dt class="mono">Studying</dt><dd>BS Software Engineering, 5th semester · Riphah International University</dd></div>
+          <div><dt class="mono">Based in</dt><dd>Rawalpindi, Pakistan</dd></div>
+          <div><dt class="mono">Into</dt><dd>Netcode, game mechanics, fast interfaces</dd></div>
+          <div><dt class="mono">Looking for</dt><dd>Software internships, summer 2027</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p class="mono" style="color:var(--dim);margin-bottom:1rem">Have a project or an internship?</p>
+    <h2 class="wide"><a href="mailto:M.Najamulhassan99@gmail.com">Let's talk<span style="color:var(--acc)">↗</span></a></h2>
+    <div class="links mono">
+      <a href="mailto:M.Najamulhassan99@gmail.com">M.Najamulhassan99@gmail.com</a>
+      <a href="tel:+923330864702">0333 0864702</a>
+      <a href="https://github.com/MNajamulHassan" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/m-najam-ul-hassan/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="fine mono"><span>© 2026 Najam-ul-Hassan</span><a href="../">Light version →</a></div>
+  </footer>
+
+  <script>
+    // Reveal on scroll; .rv is only hidden once the js class is set, so content shows without JS.
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

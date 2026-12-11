@@ -1,4 +1,4 @@
-// Page interactions: theme, clock, nav, reveal, filters, skill meters, form, command menu.
+// Page interactions: theme, clock, nav, reveal, filters, form, command menu.
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const EMAIL = 'M.Najamulhassan99@gmail.com';
@@ -51,21 +51,6 @@ const rev = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: 0.12 });
 $$('.reveal').forEach(el => rev.observe(el));
 
-// ---------- Skill meters (5 segments, fill in on view) ----------
-$$('.meter i').forEach(i => { i.innerHTML = '<b></b>'.repeat(5); });
-const meters = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  $$('.meter i', e.target).forEach((i, r) => $$('b', i).forEach((b, k) => setTimeout(() => b.classList.toggle('f', k < +i.dataset.level), r * 80 + k * 60)));
-  meters.unobserve(e.target);
-}), { threshold: 0.4 });
-$$('.meter').forEach(m => meters.observe(m));
-
-// ---------- Live GitHub stats (falls back silently offline) ----------
-fetch('https://api.github.com/users/MNajamulHassan')
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(u => { $('#repos').textContent = u.public_repos; $('#followers').textContent = u.followers; })
-  .catch(() => { $('#followers').textContent = '—'; });
-
 // ---------- Project filters ----------
 $$('.filters button').forEach(btn => btn.addEventListener('click', () => {
   const f = btn.dataset.f;
@@ -108,7 +93,6 @@ const go = id => () => $(id).scrollIntoView();
 const actions = [
   ['Go to Home', 'section', go('#home')],
   ['Go to About', 'section', go('#about')],
-  ['Go to Skills', 'section', go('#skills')],
   ['Go to Projects', 'section', go('#work')],
   ['Go to Contact', 'section', go('#contact')],
   ['Copy email address', 'action', () => copy(EMAIL, 'Email copied')],
