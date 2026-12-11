@@ -42,7 +42,7 @@
 | **Maze Brawl** | 20-second trailer from the real lobby and game designs |
 | **Drone Nav** | A* search stepping through a grid: open set, closed set, then the final path |
 | **Manhunt** | Trailer built from the app's own Flutter screens, plus a live-map scene |
-| **lyricwall** | Trailer rendered with lyricwall's own engine: Scene-mode depth and mouse parallax |
+| **lyricwall** | Trailer built on lyricwall's own depth map: scattered lyrics slipping behind the scene, with mouse parallax |
 | **SmartPlaylist** | AVL tree insertions, animating each rotation as the tree rebalances |
 
 Trailers live in [`img/work/video/`](img/work/video). The canvas demos live in [`js/demos.js`](js/demos.js) and share one runner. It uses `ResizeObserver` for crisp HiDPI canvases and `IntersectionObserver` to animate only what you can see.
