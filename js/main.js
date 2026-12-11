@@ -148,3 +148,14 @@ addEventListener('keydown', e => {
 });
 
 $('#year').textContent = new Date().getFullYear();
+
+/* ---------- screenshot lightbox ---------- */
+const lb = document.getElementById('lightbox');
+if (lb) {
+  document.querySelectorAll('.gallery [data-full]').forEach(b => b.addEventListener('click', () => {
+    const img = lb.querySelector('img');
+    img.src = b.dataset.full; img.alt = b.querySelector('img').alt;
+    lb.showModal();
+  }));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('[data-close]')) lb.close(); });
+}
