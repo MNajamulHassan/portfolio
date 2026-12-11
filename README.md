@@ -39,7 +39,7 @@
 
 | Project | What the demo shows |
 |---|---|
-| **Maze Brawl** | 20-second trailer from the real lobby and game designs |
+| **Maze Brawl** | 20-second trailer cut from real recorded gameplay: crossplay on PC and phone, playable in the browser |
 | **Drone Nav** | A* search stepping through a grid: open set, closed set, then the final path |
 | **Manhunt** | Trailer built from the app's own Flutter screens, plus a live-map scene |
 | **lyricwall** | Trailer built on lyricwall's own depth map: scattered lyrics slipping behind the scene, with mouse parallax |
