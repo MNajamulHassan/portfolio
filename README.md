@@ -4,34 +4,41 @@ A responsive personal portfolio website built with plain **HTML, CSS and JavaScr
 
 > Web Application Development — Assignment 1 · BS Software Engineering, Riphah International University
 
+![Desktop](docs/screenshots/home.png)
+
 ## Sections
 
 | Section | Content |
 |---|---|
-| **Home** | Hero with animated role typing, call-to-action buttons and count-up stats |
-| **About Me** | Introduction, quick facts and an education timeline |
-| **Skills** | Animated proficiency bars and grouped skill chips |
-| **Projects** | Filterable project cards (Games / Mobile / Systems) linking to GitHub |
-| **Contact** | Email, phone, GitHub, LinkedIn, copy-to-clipboard and a validated contact form |
+| **Home** | Oversized editorial name, short intro with footnote links, "now / building / stack" index and a live maze simulation |
+| **About** | Story, education and highlights as an index list (year · item · detail) |
+| **Skills** | Segmented proficiency meters, grouped stacks and a terminal card pulling live stats from the GitHub API |
+| **Projects** | Every project card runs a **live canvas demo** of what the project does, with filters and a "more projects" index |
+| **Contact** | Email, phone, GitHub, LinkedIn with copy buttons and a validated contact form |
 
-## Features
+## What makes it stand out
 
-- **Responsive** layout from 320 px phones to wide desktops (CSS Grid + Flexbox, fluid `clamp()` type)
-- **Dark / light theme** toggle, remembered with `localStorage` and defaulting to the OS preference
-- **Sticky navigation** that highlights the section in view (IntersectionObserver) and collapses into a hamburger menu on mobile
-- **Scroll-reveal animations**, animated skill bars and stat counters
-- **Project filtering** with accessible toggle buttons (`aria-pressed`)
-- **Contact form validation** with inline error messages; a valid form opens the visitor's email app pre-filled
-- **Accessibility**: skip link, semantic landmarks, visible focus rings, ARIA labels, Escape closes the menu, honours `prefers-reduced-motion`
-- No external images — project artwork is drawn with CSS gradients
+- **Live project demos** written from scratch on `<canvas>`:
+  - *Maze Brawl*: two bot teams pathfind (BFS) through a generated maze and shoot on line of sight
+  - *Drone Nav*: A* search visualised step by step: open set, closed set, final path
+  - *Nexus*: GPS radar sweep with hiders and a seeker
+  - *LyricWall*: karaoke-synced lyrics over a moving gradient with a depth layer
+  - *SmartPlaylist*: AVL tree insertions animating each rotation as the tree rebalances
+- **⌘K / Ctrl+K command menu** to jump to sections, copy contact details, switch theme or open projects (keyboard navigable)
+- **Live local clock** (Pakistan time) and live GitHub stats
+- **Light / dark theme** that follows the OS and is remembered
 
 ## UI/UX principles applied
 
-- **Visual hierarchy**: one display typeface (Space Grotesk) with a monospace accent (JetBrains Mono); large headings, muted body copy
-- **Consistency**: a single accent colour, shared radius, spacing and card styles across sections
-- **Feedback**: hover states on every interactive element, toasts for copy actions, inline form errors
-- **Contrast**: colours chosen for WCAG AA legibility in both themes
-- **Progressive disclosure**: project filters keep the grid scannable
+- **Typography-led hierarchy**: Instrument Serif for display, Geist for reading, Geist Mono for metadata
+- **Editorial index layout** inspired by minimalist designer portfolios: numbered sections ([1]–[4]), footnote links, year columns
+- **Restraint**: one accent colour (signal orange), generous whitespace, thin rules instead of boxes
+- **Motion with purpose**: text rises in, sections reveal on scroll, demos pause when off-screen to save battery
+- **Feedback**: hover states, toasts on copy, inline form validation
+- **Accessibility**: skip link, landmarks, focus rings, ARIA on menus and filters, keyboard command menu, `prefers-reduced-motion` respected (demos render a still frame)
+- **Responsive**: fluid `clamp()` type and grids from 320 px phones to wide screens; mobile menu with large serif links
+
+<img src="docs/screenshots/mobile.png" alt="Mobile" width="300">
 
 ## Run locally
 
@@ -47,7 +54,8 @@ python3 -m http.server 8000
 ```
 ├── index.html      # markup for all sections
 ├── css/style.css   # design tokens, layout, components, responsive rules
-└── js/main.js      # theme, navigation, animations, filters, form validation
+├── js/main.js      # theme, clock, navigation, reveal, filters, form, command menu
+└── js/demos.js     # the five live canvas project demos + hero maze
 ```
 
 ## Author
