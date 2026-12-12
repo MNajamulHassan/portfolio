@@ -131,6 +131,7 @@ sup a { font: 500 .6em var(--mono); color: var(--accent); margin-left: 1px; }
 .arrow { display: inline-flex; gap: .4rem; font-weight: 500; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 .arrow span { transition: transform .3s var(--ease); }
 .arrow:hover { color: var(--accent); border-color: var(--accent); }
+.arrow + .arrow { margin-left: 1.4rem; }
 .arrow:hover span { transform: translate(3px, -3px); }
 .more-label { margin-top: 5rem; }
 

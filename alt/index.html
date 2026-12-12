@@ -59,6 +59,7 @@
     .stack { color:var(--dim); margin:1.1rem 0 1.4rem; }
     .go { display:inline-flex; gap:.5rem; text-decoration:none; border-bottom:1px solid var(--acc); padding-bottom:.15rem; }
     .go:hover { color:var(--acc); }
+    .go + .go { margin-left:1.4rem; }
 
     .index { list-style:none; padding:0; border-top:1px solid var(--line); }
     .index a { display:grid; grid-template-columns:1.2fr 2fr auto; gap:1.5rem; align-items:baseline; padding:1.4rem 0; border-bottom:1px solid var(--line); text-decoration:none; transition:padding .3s var(--ease), color .2s; }
@@ -119,6 +120,7 @@
           <h3>Maze Brawl</h3>
           <p>Real-time top-down shooter where phones and PCs share one match. Authoritative Node.js server at 30 Hz, client-side prediction, BFS bots and a skill draft.</p>
           <p class="stack mono">Node.js · Socket.IO · Canvas · 84 tests</p>
+          <a class="go mono" href="https://brawl-online-production-911c24d1.up.railway.app/" target="_blank" rel="noopener">Play live ↗</a>
           <a class="go mono" href="https://github.com/MNajamulHassan/brawl-online" target="_blank" rel="noopener">View source ↗</a>
         </div>
       </article>

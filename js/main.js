@@ -100,6 +100,7 @@ const actions = [
   ['Toggle dark mode', 'action', toggleTheme],
   ['Open GitHub', 'link', () => open('https://github.com/MNajamulHassan', '_blank', 'noopener')],
   ['Open LinkedIn', 'link', () => $('#linkedin').click()],
+  ['Play Maze Brawl', 'project', () => open('https://brawl-online-production-911c24d1.up.railway.app/', '_blank', 'noopener')],
   ['Maze Brawl source', 'project', () => open('https://github.com/MNajamulHassan/brawl-online', '_blank', 'noopener')],
   ['Manhunt source', 'project', () => open('https://github.com/MNajamulHassan/nexus', '_blank', 'noopener')],
   ['lyricwall source', 'project', () => open('https://github.com/MNajamulHassan/lyricwall', '_blank', 'noopener')],
